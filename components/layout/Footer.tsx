@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Mail, Linkedin } from 'lucide-react'
+import { keywordPages } from '@/data/keywordPages'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
@@ -75,6 +76,23 @@ export default function Footer() {
                 ))}
               </ul>
             </div>
+          </div>
+        </div>
+
+        <div className="py-6 border-b border-slate-100">
+          <h4 className="text-[11px] uppercase font-mono font-semibold tracking-wider text-text-subtle mb-3">
+            Locations &amp; Specializations
+          </h4>
+          <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-text-muted">
+            {keywordPages.map((kp) => (
+              <Link
+                key={kp.slug}
+                href={`/${kp.slug}`}
+                className="hover:text-accent transition-colors"
+              >
+                {kp.h1}
+              </Link>
+            ))}
           </div>
         </div>
 

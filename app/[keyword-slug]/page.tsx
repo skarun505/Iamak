@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { keywordPages } from '@/data/keywordPages'
+import { caseStudies } from '@/data/caseStudies'
 import BookingButton from '@/components/ui/BookingButton'
 import StatStrip from '@/components/ui/StatStrip'
 import { ArrowRight, CheckCircle2, MapPin } from 'lucide-react'
@@ -53,6 +54,32 @@ export async function generateMetadata({
 export default function KeywordSlugPage({ params }: KeywordSlugPageProps) {
   const page = keywordPages.find((p) => p.slug === params['keyword-slug'])
   if (!page) notFound()
+
+  const relatedPages = keywordPages
+    .filter((p) => p.slug !== page.slug)
+    .sort((a, b) => {
+      const aScore = (a.city === page.city ? 2 : 0) + (a.service === page.service ? 1 : 0)
+      const bScore = (b.city === page.city ? 2 : 0) + (b.service === page.service ? 1 : 0)
+      return bScore - aScore
+    })
+    .slice(0, 6)
+
+  const featuredProof = caseStudies.slice(0, 3)
+
+  const pageFaqs = [
+    {
+      q: `How do you structure ${page.service} engagements for ${page.city} brands?`,
+      a: `Every engagement starts with a tracking & search-term audit in week 1, followed by campaign restructuring (STAG Search, PMax exclusions, Meta Advantage+ creative testing) and CRM/WhatsApp lead routing.`,
+    },
+    {
+      q: `What monthly ad spend is typical for ${page.service} in ${page.city}?`,
+      a: `Most clients spend between ₹1.5L and ₹25L+ per month across Google and Meta. Retainers start from ₹15,000/month, and 7-day diagnostic audits are also available.`,
+    },
+    {
+      q: `Do you handle server-side GTM and Meta CAPI tracking?`,
+      a: `Yes — server-side GTM, Enhanced Conversions, Meta Conversions API, and LeadSquared/CRM offline conversion sync are included in the setup so bidding algorithms optimize for qualified pipeline, not junk clicks.`,
+    },
+  ]
 
   const jsonLd = [
     {
@@ -108,6 +135,18 @@ export default function KeywordSlugPage({ params }: KeywordSlugPageProps) {
           item: `https://arunkumars.in/${page.slug}`,
         },
       ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: pageFaqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.a,
+        },
+      })),
     },
   ]
 
@@ -179,45 +218,63 @@ export default function KeywordSlugPage({ params }: KeywordSlugPageProps) {
       {/* Explore more */}
       <section className="mb-14">
         <h2 className="text-xl sm:text-2xl font-heading font-bold text-text-primary mb-6">
-          Explore more
+          Verified Proof &amp; Case Studies
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-          <Link
-            href="/services"
-            className="group p-6 rounded-2xl bg-white border border-slate-200 hover:border-blue-200 transition-all hover:shadow-card"
-          >
-            <div className="text-sm font-semibold text-text-primary group-hover:text-accent transition-colors mb-1 flex items-center justify-between">
-              <span>All Services</span>
-              <ArrowRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+          {featuredProof.map((cs) => (
+            <Link
+              key={cs.slug}
+              href={`/case-studies/${cs.slug}`}
+              className="group p-6 rounded-2xl bg-white border border-slate-200 hover:border-blue-200 transition-all hover:shadow-card"
+            >
+              <div className="text-[11px] font-mono uppercase tracking-wider text-accent mb-1.5">
+                {cs.industry}
+              </div>
+              <div className="text-sm font-semibold text-text-primary group-hover:text-accent transition-colors mb-1.5 flex items-center justify-between gap-2">
+                <span>{cs.brand}</span>
+                <ArrowRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+              </div>
+              <p className="text-xs text-text-muted leading-relaxed line-clamp-2">
+                {cs.subtitle}
+              </p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* FAQs */}
+      <section className="mb-14 max-w-3xl">
+        <h2 className="text-xl sm:text-2xl font-heading font-bold text-text-primary mb-6">
+          Common questions
+        </h2>
+        <div className="space-y-4">
+          {pageFaqs.map((faq) => (
+            <div
+              key={faq.q}
+              className="p-5 rounded-2xl bg-white border border-slate-200 space-y-2"
+            >
+              <h3 className="text-sm font-semibold text-text-primary">{faq.q}</h3>
+              <p className="text-xs sm:text-sm text-text-muted leading-relaxed">{faq.a}</p>
             </div>
-            <p className="text-xs text-text-muted leading-relaxed">
-              Google Ads, Meta Ads, server-side tracking, and more — with pricing.
-            </p>
-          </Link>
-          <Link
-            href="/case-studies"
-            className="group p-6 rounded-2xl bg-white border border-slate-200 hover:border-blue-200 transition-all hover:shadow-card"
-          >
-            <div className="text-sm font-semibold text-text-primary group-hover:text-accent transition-colors mb-1 flex items-center justify-between">
-              <span>Case Studies</span>
-              <ArrowRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-            </div>
-            <p className="text-xs text-text-muted leading-relaxed">
-              Real numbers from real campaigns — CPAs, ROAS, and what changed.
-            </p>
-          </Link>
-          <Link
-            href="/audit"
-            className="group p-6 rounded-2xl bg-white border border-slate-200 hover:border-blue-200 transition-all hover:shadow-card"
-          >
-            <div className="text-sm font-semibold text-text-primary group-hover:text-accent transition-colors mb-1 flex items-center justify-between">
-              <span>Free Ad Audit</span>
-              <ArrowRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-            </div>
-            <p className="text-xs text-text-muted leading-relaxed">
-              Find where your ad spend is leaking in 30 minutes — at no cost.
-            </p>
-          </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Related Locations & Services */}
+      <section className="mb-14">
+        <h2 className="text-base font-heading font-semibold text-text-primary mb-4">
+          Related locations &amp; specializations
+        </h2>
+        <div className="flex flex-wrap gap-2">
+          {relatedPages.map((rel) => (
+            <Link
+              key={rel.slug}
+              href={`/${rel.slug}`}
+              className="px-3.5 py-2 rounded-full bg-white border border-slate-200 hover:border-accent text-xs text-text-muted hover:text-accent transition-colors"
+            >
+              {rel.h1}
+            </Link>
+          ))}
         </div>
       </section>
 

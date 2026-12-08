@@ -1,7 +1,9 @@
 'use client'
 import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
-import { Mail, Linkedin, MapPin, Send, Check, ArrowUpRight, Phone } from 'lucide-react'
+import { Mail, Linkedin, MapPin, Send, Check, ArrowUpRight, Phone, MessageCircle } from 'lucide-react'
+import { submitLeadForm, buildMailtoFallback, buildWhatsAppFallback } from '@/lib/forms'
+import { trackEvent } from '@/lib/analytics'
 
 function ContactForm() {
   const searchParams = useSearchParams()
@@ -50,22 +52,29 @@ function ContactForm() {
     setIsSubmitting(true)
     setErrorMessage('')
 
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
-      })
+    const payload = {
+      subject: `[Portfolio Inquiry - ${form.type}] from ${form.name}`,
+      name: form.name,
+      email: form.email,
+      company: form.company,
+      type: form.type,
+      budget: form.budget,
+      message: form.message,
+    }
 
-      if (res.ok) {
-        setSubmitted(true)
-      } else {
-        setSubmitted(true) // Graceful fallback
-      }
-    } catch {
-      setSubmitted(true) // Graceful fallback
-    } finally {
-      setIsSubmitting(false)
+    const result = await submitLeadForm(payload)
+    setIsSubmitting(false)
+
+    if (result.ok) {
+      trackEvent('generate_lead', {
+        lead_type: form.type,
+        budget_tier: form.budget,
+      })
+      setSubmitted(true)
+    } else {
+      setErrorMessage(
+        result.error || 'Could not deliver the form automatically. Use WhatsApp or Email below.'
+      )
     }
   }
 
@@ -233,13 +242,49 @@ function ContactForm() {
             </div>
 
             {errorMessage && (
-              <p className="text-xs text-red-400">{errorMessage}</p>
+              <div className="p-4 rounded-xl border border-red-200 bg-red-50/70 space-y-3">
+                <p className="text-xs text-red-700 leading-relaxed">{errorMessage}</p>
+                <div className="flex flex-wrap gap-2.5">
+                  <a
+                    href={buildWhatsAppFallback({
+                      subject: `Portfolio Inquiry (${form.type})`,
+                      name: form.name,
+                      email: form.email,
+                      company: form.company,
+                      budget: form.budget,
+                      message: form.message,
+                    })}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackEvent('whatsapp_click', { source: 'contact_fallback' })}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors"
+                  >
+                    <MessageCircle size={13} />
+                    <span>Send via WhatsApp</span>
+                  </a>
+                  <a
+                    href={buildMailtoFallback({
+                      subject: `Portfolio Inquiry (${form.type}) from ${form.name}`,
+                      name: form.name,
+                      email: form.email,
+                      company: form.company,
+                      type: form.type,
+                      budget: form.budget,
+                      message: form.message,
+                    })}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-slate-200 hover:border-accent text-text-primary text-xs font-semibold transition-colors"
+                  >
+                    <Mail size={13} />
+                    <span>Open in Email</span>
+                  </a>
+                </div>
+              </div>
             )}
 
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full sm:w-auto px-6 py-3 bg-accent text-black font-semibold rounded-md text-sm flex items-center justify-center gap-2 transition-opacity hover:opacity-90 disabled:opacity-50"
+              className="w-full sm:w-auto px-6 py-3 bg-accent hover:bg-accent-dark text-white font-semibold rounded-md text-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
             >
               {isSubmitting ? (
                 <span>Sending...</span>

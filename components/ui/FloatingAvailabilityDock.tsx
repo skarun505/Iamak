@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { MessageCircle, Calendar, Mail, Check, X, ArrowUpRight } from 'lucide-react'
+import { trackEvent } from '@/lib/analytics'
 
 export default function FloatingAvailabilityDock() {
   const [isOpen, setIsOpen] = useState(false)
@@ -70,6 +71,7 @@ export default function FloatingAvailabilityDock() {
               href="https://wa.me/916380640087?text=Hi%20Arunkumar,%20I'm%20interested%20in%20discussing%20a%20paid%20media%20project%20or%20role."
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent('whatsapp_click', { source: 'floating_dock' })}
               className="w-full py-2.5 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-between transition-all shadow-sm shadow-emerald-600/20"
             >
               <div className="flex items-center gap-2">
@@ -83,6 +85,7 @@ export default function FloatingAvailabilityDock() {
               href="https://cal.com/arunkumar-sathishkumar/30min"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent('book_call_click', { source: 'floating_dock' })}
               className="w-full py-2.5 px-3.5 rounded-xl bg-accent hover:bg-accent-dark text-white text-xs font-semibold flex items-center justify-between transition-all shadow-sm shadow-blue-500/20"
             >
               <div className="flex items-center gap-2">

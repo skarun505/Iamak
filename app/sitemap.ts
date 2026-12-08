@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/resources`, priority: 0.8, changeFrequency: 'monthly' as const },
     { url: `${base}/blog`, priority: 0.85, changeFrequency: 'weekly' as const },
     { url: `${base}/about`, priority: 0.8, changeFrequency: 'monthly' as const },
+    { url: `${base}/resume`, priority: 0.8, changeFrequency: 'monthly' as const },
     { url: `${base}/contact`, priority: 0.8, changeFrequency: 'monthly' as const },
   ].map((p) => ({ ...p, lastModified: now }))
 

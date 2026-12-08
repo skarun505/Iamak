@@ -1,0 +1,40 @@
+# The Google Ads Audit Checklist (Used Before Taking Over Any Account)
+By Arunkumar Sathishkumar | https://arunkumars.in | skarunkumar460@gmail.com
+
+======================================================================
+1. CONVERSION TRACKING & ATTRIBUTION (FIX THIS FIRST)
+======================================================================
+[ ] Verify GA4 + Google Ads primary vs. secondary conversions (no page_view or time-on-site as Primary).
+[ ] Check Enhanced Conversions for Leads / Web is active and receiving hashed user data.
+[ ] Audit duplicate firing across GTM, gtag.js, and Shopify/CRM native integrations.
+[ ] Confirm offline conversion import (OCI) or CRM stage sync (Lead -> Qualified -> Enrolled/Closed).
+[ ] Validate UTM parameters (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`) on all active ads.
+
+======================================================================
+2. SEARCH TERMS & NEGATIVE KEYWORD GOVERNANCE
+======================================================================
+[ ] Pull last 90 days Search Terms report sorted by Cost.
+[ ] Flag irrelevant queries, competitor brand bleeds, job-seeker queries, and "free/PDF/meaning" intent.
+[ ] Separate Branded vs. Non-Branded search into isolated campaigns (never mix ROAS/CPA targets).
+[ ] Check Broad Match campaigns: ensure tCPA/tROAS is active and negative lists are applied.
+[ ] Build 4 shared Negative Keyword Lists: Brand Exclusions, Job/Student Intent, Free/DIY Intent, Geo Exclusions.
+
+======================================================================
+3. CAMPAIGN STRUCTURE & PMAX HYGIENE
+======================================================================
+[ ] Check Location Targeting: set to "Presence: People in or regularly in your targeted locations" (NOT Presence or Interest).
+[ ] Audit Display Network & Search Partners opt-ins on Search campaigns (disable unless proven profitable).
+[ ] Review Performance Max (PMax) asset groups: separate by product/course/category, add Brand Exclusions.
+[ ] Inspect PMax channel distribution (Search vs. Shopping vs. Display/YouTube) for low-quality placement bleed.
+[ ] Verify ad schedule & device bid adjustments against actual lead-to-close rates by hour/device.
+
+======================================================================
+4. AD CREATIVE & LANDING PAGE ALIGNMENT
+======================================================================
+[ ] Check RSA (Responsive Search Ad) pin discipline and headline-to-keyword message match.
+[ ] Verify all extensions/assets are live: Sitelinks (4+), Callouts (4+), Structured Snippets, Call/Lead Form.
+[ ] Test mobile landing page load speed (< 2.5s LCP) and above-the-fold CTA visibility.
+[ ] Confirm WhatsApp / Instant Call / Form routing works end-to-end with < 2 min response SLA.
+
+Need a full 7-day diagnostic on your live account?
+Book a 15-min review: https://cal.com/arunkumar-sathishkumar/30min

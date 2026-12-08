@@ -1,0 +1,48 @@
+# The 2-Minute WhatsApp Speed-to-Lead SOP
+By Arunkumar Sathishkumar | https://arunkumars.in | skarunkumar460@gmail.com
+
+Goal: Contact every high-intent Meta Lead Ad & Google Lead Form submission on WhatsApp within 120 seconds, qualifying intent before inside sales calls.
+
+======================================================================
+1. ARCHITECTURE OVERVIEW
+======================================================================
+Lead Source (Meta Instant Form / Google Lead Form / Landing Page)
+   -> Webhook / Make.com / Zapier / Pabbly Connect (instant trigger)
+   -> CRM (LeadSquared / HubSpot / Zoho) + Google Sheet Backup
+   -> WhatsApp Business API (Interakt / Wati / AiSensy / DoubleTick)
+   -> Auto-assigned Sales Rep Notification (Slack / WhatsApp / CRM App)
+
+======================================================================
+2. FORM FRICTION TUNING (STOP GARBAGE LEADS)
+======================================================================
+[ ] Replace "More Volume" Meta Instant Forms with "Higher Intent" (review screen) OR add 1-2 qualifying questions:
+    - Budget range / Timeline / City / Course or Product interest
+[ ] Enable phone number OTP or strict 10-digit validation on landing pages.
+[ ] Pass `utm_source`, `utm_campaign`, `utm_content`, and `ad_id` as hidden fields into the CRM.
+
+======================================================================
+3. THE 2-MINUTE WHATSAPP TEMPLATE FLOW
+======================================================================
+Message 1 (Sent at T+30 seconds via WhatsApp Business API):
+"Hi {{name}}, thanks for enquiring about {{program_or_product}}!
+To share the exact brochure & fee/pricing details, could you confirm:
+1) Are you looking to start this month or next?
+2) Would you prefer a quick 5-min call or details here on WhatsApp?"
+
+Branch A (Replies "Details here"):
+-> Auto-send PDF brochure + pricing + Cal.com booking link + tag CRM stage = "Engaged - WA".
+
+Branch B (Replies "Call me" or high-intent keyword):
+-> Trigger instant CRM priority alert to inside sales rep + tag CRM stage = "Hot - Call Now".
+
+Branch C (No reply after 4 hours):
+-> Automated nudge with 1-sentence social proof / case study + opt-out option.
+
+======================================================================
+4. CLOSING THE LOOP WITH AD PLATFORMS
+======================================================================
+[ ] Sync CRM stage ("Qualified" / "Site Visit" / "Enrolled") back to Meta CAPI & Google Offline Conversions.
+[ ] Optimize ad sets for Qualified Leads instead of raw Form Submits once you hit 30+ qualified events/week.
+
+Want help implementing this in your stack?
+Book a call: https://cal.com/arunkumar-sathishkumar/30min

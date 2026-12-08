@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import Link from 'next/link'
 import BookingButton from '@/components/ui/BookingButton'
 import StatStrip from '@/components/ui/StatStrip'
 import { Download, Mail } from 'lucide-react'
@@ -87,13 +88,13 @@ export default function HireMePage() {
             <Mail size={14} />
             <span>skarunkumar460@gmail.com</span>
           </a>
-          <a
-            href="/contact?intent=resume"
+          <Link
+            href="/resume"
             className="inline-flex items-center gap-2 text-sm text-text-muted hover:text-text-primary transition-colors"
           >
             <Download size={14} />
-            <span>Request my résumé</span>
-          </a>
+            <span>View / Print Résumé (PDF)</span>
+          </Link>
         </div>
 
         <StatStrip ids={['spend', 'brands', 'countries', 'industries']} />
