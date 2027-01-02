@@ -4,6 +4,7 @@ import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import FloatingAvailabilityDock from '@/components/ui/FloatingAvailabilityDock'
 import AnalyticsScripts from '@/components/analytics/AnalyticsScripts'
+import { Analytics } from '@vercel/analytics/next'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://arunkumars.in'),
@@ -241,6 +242,7 @@ export default function RootLayout({
         <Footer />
         <FloatingAvailabilityDock />
         <AnalyticsScripts />
+        <Analytics />
       </body>
     </html>
   )
